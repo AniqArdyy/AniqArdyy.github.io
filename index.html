@@ -161,7 +161,7 @@ h2{font-family:var(--head);font-weight:800;font-size:1.7rem;letter-spacing:-.01e
     </div>
   </div>
   <div class="cta">
-    <a class="btn main" href="#rate-card">Rate card</a>
+    <a class="btn main" href="rate-card.html">Rate card</a>
     <a class="btn alt" href="#collabs">See collabs</a>
   </div>
 </header>
@@ -187,26 +187,6 @@ h2{font-family:var(--head);font-weight:800;font-size:1.7rem;letter-spacing:-.01e
   </section>
 
 
-  <section id="rate-card">
-    <h2>Rate card</h2>
-    <p class="rate-note">Every package also gets posted to <strong>my Telegram channel</strong>, so your project reaches my audience on <strong>both X and Telegram</strong>, not just Twitter.</p>
-    <p class="rate-q">Which service do you want?</p>
-    <div class="rate-grid"><button class="rate-card sel" type="button" data-service="Soft Mention" data-price="$35" aria-pressed="true"><b>Soft Mention</b><span class="price">$35</span><span>X post + Telegram channel</span></button><button class="rate-card" type="button" data-service="Single Post" data-price="$65" aria-pressed="false"><b>Single Post</b><span class="price">$65</span><span>X post + Telegram channel</span></button><button class="rate-card" type="button" data-service="Premium Post" data-price="$115" aria-pressed="false"><b>Premium Post</b><span class="price">$115</span><span>X post + Telegram channel</span></button><button class="rate-card" type="button" data-service="Thread" data-price="$135" aria-pressed="false"><b>Thread</b><span class="price">$135</span><span>X post + Telegram channel</span></button><button class="rate-card" type="button" data-service="Weekly ×3" data-price="$180" aria-pressed="false"><b>Weekly ×3</b><span class="price">$180</span><span>X post + Telegram channel</span></button></div>
-    <div class="deal">
-      <p>Ready to book? Send me this message:</p>
-      <p class="msg" id="deal-msg">Hey Ardy! I'm interested in working with you, let's make a deal for the Soft Mention ($35) service!!</p>
-      <div class="row">
-        <button class="copy-btn" type="button" data-copy-target="deal-msg">Copy message</button>
-        <a class="btn main" href="https://t.me/Ardyy0x" target="_blank" rel="noopener">DM on Telegram</a>
-      </div>
-    </div>
-    <div class="pay">
-      <h3>Payment</h3>
-      <p class="sub">USDT / USDC accepted.</p>
-      <div class="wallet"><b>EVM wallet</b><code id="evm-addr">0x1Db1D90FE6cdb89a7457f43830A5Eb40B9fD64f0</code><button class="copy-btn" type="button" data-copy-target="evm-addr">Copy</button></div>
-      <div class="wallet"><b>Solana wallet</b><code id="sol-addr">DvAjCDfmvyGaGjF4rvhZESfd2s3DJA4af8N9nP1VZe94</code><button class="copy-btn" type="button" data-copy-target="sol-addr">Copy</button></div>
-    </div>
-  </section>
 
   <section id="collabs">
     <h2>Worked with</h2>
@@ -250,21 +230,5 @@ panel.classList.add("open");cur=k})});
 (function(){var b=document.querySelector(".about-btn"),m=document.getElementById("about-more");if(!b||!m)return;b.addEventListener("click",function(){var open=m.classList.toggle("open");b.setAttribute("aria-expanded",open);b.querySelector("span").textContent=open?"Show less":"Read more"})})();
 </script>
 
-<script>
-(function(){
-var cards=document.querySelectorAll(".rate-card"),msg=document.getElementById("deal-msg");
-cards.forEach(function(c){c.addEventListener("click",function(){
-cards.forEach(function(x){x.classList.remove("sel");x.setAttribute("aria-pressed","false")});
-c.classList.add("sel");c.setAttribute("aria-pressed","true");
-msg.textContent="Hey Ardy! I'm interested in working with you, let's make a deal for the "+c.getAttribute("data-service")+" ("+c.getAttribute("data-price")+") service!!";
-})});
-document.querySelectorAll("[data-copy-target]").forEach(function(b){b.addEventListener("click",function(){
-var el=document.getElementById(b.getAttribute("data-copy-target"));if(!el)return;
-var done=function(){var t=b.textContent;b.textContent="Copied!";setTimeout(function(){b.textContent=t},1600)};
-if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(el.textContent.trim()).then(done,done)}
-else{var r=document.createRange();r.selectNodeContents(el);var sel=getSelection();sel.removeAllRanges();sel.addRange(r);try{document.execCommand("copy")}catch(e){}sel.removeAllRanges();done()}
-})});
-})();
-</script>
 </body>
 </html>
