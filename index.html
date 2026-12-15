@@ -146,6 +146,13 @@ h2{font-family:var(--head);font-weight:800;font-size:1.7rem;letter-spacing:-.01e
 .wallet b{font-family:var(--head);min-width:118px}
 .wallet code{flex:1;min-width:220px;overflow-wrap:anywhere;font-size:.85rem;color:var(--muted)}
 .wallet .copy-btn{padding:8px 16px;font-size:.9rem}
+
+.rate-btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:9px;border:none;color:#3a2a00;background:linear-gradient(110deg,#b8860b,#f6d365 35%,#fff3b0 50%,#d4a017 65%,#b8860b);background-size:220% 100%;box-shadow:0 14px 32px -12px rgba(212,160,32,.75);animation:goldflow 3.2s ease-in-out infinite}
+.rate-btn:hover{background:linear-gradient(110deg,#b8860b,#f6d365 35%,#fff3b0 50%,#d4a017 65%,#b8860b);background-size:220% 100%;color:#3a2a00;transform:translateY(-2px)}
+.rate-btn svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
+.rate-btn:hover svg{transform:rotate(-12deg) scale(1.12)}
+.rate-btn::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.75) 50%,transparent 70%);transform:translateX(-110%);animation:sheen 2.8s ease-in-out infinite}
+@keyframes goldflow{0%,100%{background-position:0% 50%;box-shadow:0 14px 32px -12px rgba(212,160,32,.65)}50%{background-position:100% 50%;box-shadow:0 16px 40px -10px rgba(246,211,101,.95)}}
 </style>
 </head>
 <body>
@@ -161,7 +168,7 @@ h2{font-family:var(--head);font-weight:800;font-size:1.7rem;letter-spacing:-.01e
     </div>
   </div>
   <div class="cta">
-    <a class="btn main" href="rate-card.html">Rate card</a>
+    <a class="btn main rate-btn" href="rate-card.html"><svg viewBox="0 0 24 24"><path d="M20.6 13.4 11 3H4v7l9.6 10.4a2 2 0 0 0 2.8 0l4.2-4.2a2 2 0 0 0 0-2.8z"/><circle cx="7.5" cy="7.5" r="1.6"/></svg>Rate card</a>
     <a class="btn alt" href="#collabs">See collabs</a>
   </div>
 </header>
