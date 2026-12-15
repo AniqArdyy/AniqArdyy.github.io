@@ -183,6 +183,35 @@ footer{padding:44px 0 40px;color:var(--muted);font-size:.92rem}
 .wallet code{font-size:.8rem;min-width:190px}
 @media (max-width:760px){.rate-grid{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:460px){.rate-grid{grid-template-columns:repeat(2,1fr)}}
+
+/* --- pill services, DM copy, premium payment --- */
+.rate-grid{grid-template-columns:1fr 1fr;gap:10px}
+.rate-card{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:14px;padding:11px 20px;border-radius:999px;text-align:left}
+.rate-card b{grid-column:1;font-size:.98rem}
+.rate-card .price{grid-column:2;grid-row:1/3;font-size:1.3rem;margin:0}
+.rate-card span:last-child{grid-column:1}
+.dm-btn{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:10px;margin-top:16px;padding:15px 24px;border-radius:999px;background:linear-gradient(120deg,#1e88c7,#229ED9 55%,#2bb5e8);color:#fff;font-family:var(--head);font-weight:800;font-size:1.05rem;text-decoration:none;box-shadow:0 18px 36px -16px rgba(34,158,217,.75);transition:transform .2s,box-shadow .2s;animation:rise .55s cubic-bezier(.2,.7,.2,1) .3s backwards}
+.dm-btn:hover{transform:translateY(-2px);box-shadow:0 22px 42px -16px rgba(34,158,217,.85)}
+.dm-btn:active{transform:translateY(0) scale(.99)}
+.dm-btn svg{width:22px;height:22px;fill:#fff;transition:transform .25s}
+.dm-btn:hover svg{transform:translateX(3px) rotate(6deg)}
+.dm-btn::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);transform:translateX(-100%);animation:sheen 4s ease-in-out infinite}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,80px);opacity:0;z-index:50;padding:12px 22px;border-radius:999px;background:#0d3b21;color:#eafff1;font-weight:700;font-size:.92rem;box-shadow:0 18px 40px -14px rgba(0,0,0,.5);transition:transform .45s cubic-bezier(.2,.9,.25,1.2),opacity .3s;pointer-events:none;max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0);opacity:1}
+.pay{position:relative;overflow:hidden;margin-top:16px;padding:20px 22px;border:none;border-radius:20px;color:#eafff1;background:linear-gradient(130deg,#10281b,#14602a 60%,#1a7f5f);box-shadow:0 22px 44px -22px rgba(20,96,42,.7)}
+.pay::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(420px 200px at 85% -10%,rgba(246,211,101,.28),transparent 60%)}
+.pay h3{color:#fff}
+.pay .sub{color:#d9f5e3}
+.pay .coins{color:#fff;gap:8px}
+.coin{width:30px;height:30px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.35));animation:floaty 3.6s ease-in-out infinite alternate}
+.pay .coins .coin:last-of-type{animation-delay:-1.8s}
+.wallet{position:relative;border-top:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);border-radius:14px;padding:11px 14px;margin-top:10px;backdrop-filter:blur(4px)}
+.wallet b{color:#fff}
+.wallet code{color:#cdeed9}
+.wallet .copy-btn{border-color:rgba(255,255,255,.55);color:#fff;background:rgba(255,255,255,.1)}
+.wallet .copy-btn:hover{background:#fff;color:#14602a}
+.watermark{text-align:center;font-family:var(--head);font-weight:800;letter-spacing:.14em;opacity:.45}
+@media (max-width:640px){.rate-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -205,36 +234,40 @@ footer{padding:44px 0 40px;color:var(--muted);font-size:.92rem}
     </div>
     <p class="rate-q">Which service do you want?</p>
     <div class="rate-grid"><button class="rate-card sel" type="button" data-service="Soft Mention" data-price="$35" aria-pressed="true"><b>Soft Mention</b><span class="price">$35</span><span>X post + Telegram channel</span></button><button class="rate-card" type="button" data-service="Single Post" data-price="$65" aria-pressed="false"><b>Single Post</b><span class="price">$65</span><span>X post + Telegram channel</span></button><button class="rate-card" type="button" data-service="Premium Post" data-price="$115" aria-pressed="false"><b>Premium Post</b><span class="price">$115</span><span>X post + Telegram channel</span></button><button class="rate-card" type="button" data-service="Thread" data-price="$135" aria-pressed="false"><b>Thread</b><span class="price">$135</span><span>X post + Telegram channel</span></button><button class="rate-card" type="button" data-service="Weekly ×3" data-price="$180" aria-pressed="false"><b>Weekly ×3</b><span class="price">$180</span><span>X post + Telegram channel</span></button></div>
-    <div class="deal">
-      <p>Ready to book? Send me this message:</p>
-      <p class="msg" id="deal-msg">Hey Ardy! I'm interested in working with you, let's make a deal for the Soft Mention ($35) service!!</p>
-      <div class="row">
-        <button class="copy-btn" type="button" data-copy-target="deal-msg">Copy message</button>
-        <a class="btn main" href="https://t.me/Ardyy0x" target="_blank" rel="noopener">DM on Telegram</a>
-      </div>
-    </div>
+    <a class="dm-btn" id="dm-btn" href="https://t.me/Ardyy0x" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg><span>DM on Telegram</span></a>
+    <div class="toast" id="toast" role="status">Booking message copied — just paste it in Telegram</div>
     <div class="pay">
       <h3>Payment</h3>
-      <p class="sub coins"><svg class="coin" viewBox="0 0 32 32" aria-label="USDT"><circle cx="16" cy="16" r="16" fill="#26A17B"/><text x="16" y="22" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#fff">T</text></svg> USDT&nbsp;&nbsp;<svg class="coin" viewBox="0 0 32 32" aria-label="USDC"><circle cx="16" cy="16" r="16" fill="#2775CA"/><text x="16" y="22" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#fff">$</text></svg> USDC&nbsp; accepted.</p>
+      <p class="sub coins"><svg class="coin" viewBox="0 0 48 48" aria-label="USDT"><defs><linearGradient id="usdtg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2ebd8f"/><stop offset="1" stop-color="#1a7f5f"/></linearGradient></defs><circle cx="24" cy="24" r="23" fill="url(#usdtg)"/><circle cx="24" cy="24" r="23" fill="none" stroke="rgba(255,255,255,.35)"/><path fill="#fff" d="M27.6 21.1v2.4c-.9.2-2.1.3-3.6.3s-2.7-.1-3.6-.3v-2.4c.9.3 2.1.5 3.6.5s2.7-.2 3.6-.5zM24 13c3.9 0 6.6.3 8.1.8v3.9c-.5-.2-1.2-.4-2.2-.5-.9-.1-1.9-.2-2.9-.2v15.9h-5.9V17c-1 0-2 .1-2.9.2-.9.1-1.7.3-2.2.5v-3.9c1.5-.5 4.2-.8 8-.8z"/></svg> USDT&nbsp;&nbsp;<svg class="coin" viewBox="0 0 48 48" aria-label="USDC"><defs><linearGradient id="usdcg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b8bdb"/><stop offset="1" stop-color="#1c5fa8"/></linearGradient></defs><circle cx="24" cy="24" r="23" fill="url(#usdcg)"/><circle cx="24" cy="24" r="23" fill="none" stroke="rgba(255,255,255,.35)"/><path fill="#fff" d="M31.9 17.2a10.6 10.6 0 0 0-6.7-3.4v-2.3h-2.4v2.3a7.4 7.4 0 0 0-5.9 7.1c0 4.4 3.4 5.8 6.4 6.6 2.7.7 4.7 1.3 4.7 3.2 0 1.7-1.7 2.7-4.2 2.7-2.9 0-4.9-1.3-6-3.5l-2.5 1.5a10.4 10.4 0 0 0 7.7 4.7v2.4h2.4v-2.4c3.9-.5 6.4-2.9 6.4-6.3 0-4.6-3.6-5.9-6.6-6.7-2.5-.7-4.4-1.2-4.4-3 0-1.5 1.4-2.5 3.7-2.5 2.3 0 4 .9 5 2.6l2.4-1.5z"/></svg> USDC&nbsp; accepted.</p>
       <div class="wallet"><b>EVM wallet</b><code id="evm-addr">0x1Db1D90FE6cdb89a7457f43830A5Eb40B9fD64f0</code><button class="copy-btn" type="button" data-copy-target="evm-addr">Copy</button></div>
       <div class="wallet"><b>Solana wallet</b><code id="sol-addr">DvAjCDfmvyGaGjF4rvhZESfd2s3DJA4af8N9nP1VZe94</code><button class="copy-btn" type="button" data-copy-target="sol-addr">Copy</button></div>
     </div>
   </section>
 </main>
-<footer class="wrap">Prices in USD. Every package is posted on X and my Telegram channel.</footer>
+<footer class="wrap watermark">4rdiansyahh</footer>
 <script>
 (function(){
-var cards=document.querySelectorAll(".rate-card"),msg=document.getElementById("deal-msg");
+var cards=document.querySelectorAll(".rate-card"),dm=document.getElementById("dm-btn"),toast=document.getElementById("toast");
+var current="Hey Ardy! I'm interested in working with you, let's make a deal for the Soft Mention ($35) service!!";
 cards.forEach(function(c){c.addEventListener("click",function(){
 cards.forEach(function(x){x.classList.remove("sel");x.setAttribute("aria-pressed","false")});
 c.classList.add("sel");c.setAttribute("aria-pressed","true");
-msg.classList.remove("pop");void msg.offsetWidth;msg.classList.add("pop");msg.textContent="Hey Ardy! I'm interested in working with you, let's make a deal for the "+c.getAttribute("data-service")+" ("+c.getAttribute("data-price")+") service!!";
+current="Hey Ardy! I'm interested in working with you, let's make a deal for the "+c.getAttribute("data-service")+" ("+c.getAttribute("data-price")+") service!!";
 })});
+function copyText(t,done){
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,done)}
+else{var ta=document.createElement("textarea");ta.value=t;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy")}catch(e){}document.body.removeChild(ta);done()}
+}
+var toastTimer;
+dm.addEventListener("click",function(){
+copyText(current,function(){
+toast.classList.add("show");clearTimeout(toastTimer);
+toastTimer=setTimeout(function(){toast.classList.remove("show")},3200);
+});
+});
 document.querySelectorAll("[data-copy-target]").forEach(function(b){b.addEventListener("click",function(){
 var el=document.getElementById(b.getAttribute("data-copy-target"));if(!el)return;
-var done=function(){var t=b.textContent;b.textContent="Copied!";setTimeout(function(){b.textContent=t},1600)};
-if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(el.textContent.trim()).then(done,done)}
-else{var r=document.createRange();r.selectNodeContents(el);var sel=getSelection();sel.removeAllRanges();sel.addRange(r);try{document.execCommand("copy")}catch(e){}sel.removeAllRanges();done()}
+copyText(el.textContent.trim(),function(){var t=b.textContent;b.textContent="Copied!";setTimeout(function(){b.textContent=t},1600)});
 })});
 })();
 </script>
