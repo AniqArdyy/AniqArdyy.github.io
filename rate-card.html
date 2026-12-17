@@ -247,7 +247,7 @@ footer{padding:44px 0 40px;color:var(--muted);font-size:.92rem}
       <div class="reach-chips"><span>𝕏&nbsp; X post</span><span>✈&nbsp; Telegram channel</span></div>
     </div>
     <p class="rate-q">Which service do you want?</p>
-    <div class="rate-grid"><button class="rate-card sel" type="button" data-service="Single Post" data-price="$65" aria-pressed="true"><b>Single Post</b><span class="price">$65</span><span>X post + Telegram channel</span></button><button class="rate-card" type="button" data-service="Premium Post" data-price="$115" aria-pressed="false"><b>Premium Post</b><span class="price">$115</span><span>X post + Telegram channel</span></button><button class="rate-card" type="button" data-service="Thread" data-price="$135" aria-pressed="false"><b>Thread</b><span class="price">$135</span><span>X post + Telegram channel</span></button><button class="rate-card" type="button" data-service="Weekly ×3" data-price="$180" aria-pressed="false"><b>Weekly ×3</b><span class="price">$180</span><span>X post + Telegram channel</span></button></div>
+    <div class="rate-grid"><button class="rate-card sel" type="button" data-service="Single Post" data-price="$70" aria-pressed="true"><b>Single Post</b><span class="price">$70</span><span>X post + Telegram channel</span></button><button class="rate-card" type="button" data-service="Premium Post" data-price="$115" aria-pressed="false"><b>Premium Post</b><span class="price">$115</span><span>X post + Telegram channel</span></button><button class="rate-card" type="button" data-service="Thread" data-price="$135" aria-pressed="false"><b>Thread</b><span class="price">$135</span><span>X post + Telegram channel</span></button><button class="rate-card" type="button" data-service="Weekly ×3" data-price="$180" aria-pressed="false"><b>Weekly ×3</b><span class="price">$180</span><span>X post + Telegram channel</span></button></div>
     <a class="dm-btn" id="dm-btn" href="https://t.me/Ardyy0x" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg><span>DM on Telegram</span></a>
     <div class="toast" id="toast" role="status">Booking message copied — just paste it in Telegram</div>
     <div class="pay">
@@ -262,7 +262,7 @@ footer{padding:44px 0 40px;color:var(--muted);font-size:.92rem}
 <script>
 (function(){
 var cards=document.querySelectorAll(".rate-card"),dm=document.getElementById("dm-btn"),toast=document.getElementById("toast");
-var current="Hey Ardy! I'm interested in working with you, let's make a deal for the Single Post ($65) service!!";
+var current="Hey Ardy! I'm interested in working with you, let's make a deal for the Single Post ($70) service!!";
 cards.forEach(function(c){c.addEventListener("click",function(){
 cards.forEach(function(x){x.classList.remove("sel");x.setAttribute("aria-pressed","false")});
 c.classList.add("sel");c.setAttribute("aria-pressed","true");
