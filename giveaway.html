@@ -53,6 +53,10 @@ main{padding:44px 0 64px}
 .btn:hover{background:var(--green-deep);border-color:var(--green-deep);transform:translateY(-2px)}
 .btn svg{width:19px;height:19px;fill:currentColor;flex:none}
 .task.done .btn{background:transparent;color:var(--green)}
+.done-btn{font:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 24px;border-radius:999px;font-weight:700;border:2px solid var(--green);background:transparent;color:var(--green);transition:background .15s,color .15s,transform .15s}
+.done-btn:hover{background:var(--green);color:#fff;transform:translateY(-2px)}
+.done-btn[hidden]{display:none}
+.task.done .done-btn{background:var(--green);color:#fff}
 .note{margin-top:28px;background:var(--surface);border:1.5px dashed var(--green);border-radius:16px;padding:24px;text-align:center}
 .note h2{font-family:var(--head);font-weight:800;font-size:1.45rem;margin-bottom:8px}
 .note p{color:var(--muted);max-width:52ch;margin:0 auto 18px}
@@ -62,7 +66,7 @@ footer a{font-weight:700;color:var(--green);text-decoration:none}
 @media (max-width:560px){
   .avatar{width:88px;height:88px}
   .task{padding:18px}
-  .task .btn{width:100%;justify-content:center}
+  .task .btn,.task .done-btn{width:100%;justify-content:center}
 }
 </style>
 </head>
@@ -79,23 +83,26 @@ footer a{font-weight:700;color:var(--green);text-decoration:none}
   </div>
 </header>
 <main class="wrap">
-  <p class="intro">Selesaikan <strong>3 syarat</strong> di bawah ini buat ikut token giveaway. Klik tombolnya satu per satu, tugas yang sudah dibuka akan ditandai selesai.</p>
+  <p class="intro">Selesaikan <strong>3 syarat</strong> di bawah ini buat ikut token giveaway. Klik tombolnya satu per satu. Setelah selesai, klik <strong>Done</strong> buat konfirmasi.</p>
   <div class="progress"><span id="progress-label">0/3 selesai</span><span class="bar"><i id="progress-bar"></i></span></div>
   <div class="tasks">
     <article class="task" data-task>
       <span class="num">1</span>
       <div class="txt"><h2>Follow di X</h2><p>Follow akun @4rdiansyahh.</p></div>
       <a class="btn" href="https://x.com/4rdiansyahh" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2.1h3.4l-7.4 8.5 8.7 11.3h-6.8l-5.3-6.9-6.1 6.9H2l7.9-9.1L1.5 2.1h7l4.8 6.3 5.6-6.3zm-1.2 17.8h1.9L7.1 4H5.1l12.6 15.9z"/></svg><span>Follow</span></a>
+      <button class="done-btn" type="button" aria-pressed="false" hidden>Done ✓</button>
     </article>
     <article class="task" data-task>
       <span class="num">2</span>
       <div class="txt"><h2>Join Telegram</h2><p>Join channel Telegram @ardyygen.</p></div>
       <a class="btn" href="https://t.me/ardyygen" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg><span>Join</span></a>
+      <button class="done-btn" type="button" aria-pressed="false" hidden>Done ✓</button>
     </article>
     <article class="task" data-task>
       <span class="num">3</span>
       <div class="txt"><h2>Like + Repost</h2><p>Like dan repost tweet giveaway-nya.</p></div>
       <a class="btn" href="https://x.com/4rdiansyahh/status/2134539865169789343" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.9-10-9.3C.4 8.6 2.3 5 5.7 5c2 0 3.4 1.1 4.3 2.4h4C15 6.1 16.3 5 18.3 5c3.4 0 5.3 3.6 3.7 6.7C19.5 16.1 12 21 12 21z" transform="scale(.92) translate(1 0)"/></svg><span>Like + Repost</span></a>
+      <button class="done-btn" type="button" aria-pressed="false" hidden>Done ✓</button>
     </article>
   </div>
   <section class="note" id="note">
@@ -117,10 +124,18 @@ footer a{font-weight:700;color:var(--green);text-decoration:none}
     bar.style.width=(done/tasks.length*100)+'%';
     note.classList.toggle('ready',done===tasks.length);
   }
-  tasks.forEach(function(task){
-    task.querySelector('.btn').addEventListener('click',function(){
-      task.classList.add('done');
-      task.querySelector('.num').textContent='✓';
+  tasks.forEach(function(task,index){
+    var link=task.querySelector('.btn');
+    var doneBtn=task.querySelector('.done-btn');
+    var num=task.querySelector('.num');
+    link.addEventListener('click',function(){
+      doneBtn.hidden=false;
+    });
+    doneBtn.addEventListener('click',function(){
+      var done=task.classList.toggle('done');
+      num.textContent=done?'✓':String(index+1);
+      doneBtn.setAttribute('aria-pressed',done?'true':'false');
+      doneBtn.textContent=done?'Done ✓':'Done ✓';
       update();
     });
   });
